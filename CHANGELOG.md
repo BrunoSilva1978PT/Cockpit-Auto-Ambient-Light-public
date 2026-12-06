@@ -1,5 +1,56 @@
 # Changelog
 
+## 1.25.0 — 2026-12-06
+
+### New
+
+- The plugin and its Guide in 18 languages, following SimHub or Windows. Translations can be corrected from the sidebar.
+- Guided first setup, and a Setup check on Home that shows what needs fixing.
+- Car Mask page: the last 10 masks of each car, each with a picture of the game. Lock the best one, or fix it in the new mask editor.
+- Headlights from behind (off by default): at night, your cockpit lights up as a car closes in from behind.
+- Seven new effects: Gap behind, Impact, Best lap, Position gained / lost, DRS, Lap invalid and Sectors. Each racing flag can have its own colour, and the black flag is supported.
+- Dark mode can use the colour of the car's own cabin night light.
+- New Upper cockpit zones, and Track ambience zones for the left window, windscreen and right window.
+- Optional Painted cockpit parts (Light response): brightly painted parts such as yellow headrests no longer tint the lights.
+- Elgato Key Light and Light Strip support.
+- Adalight can work without SimHub Ambient Lights (experimental).
+- Search for any setting from the sidebar.
+
+### Improved
+
+- Cockpit detection is more accurate, and the lights react as soon as you start driving a new car.
+- A change of FOV or seat position is noticed, also at night, and the mask is learned again for the new view.
+- Recalibrate keeps the current mask in use until the new one is ready, and at night it keeps the mask learned by day.
+- Le Mans Ultimate and rFactor 2 share one mask per car model across teams and liveries.
+- Night detection works in more games, including F1 26, Assetto Corsa Rally and Gran Turismo 7. The last two need SimHub 9.13.9 or later.
+- Govee: faster start, support for the Gaming Light Kit G1 and Gaming Light Strip G1, and a segment count you can set on Glide kits and models Govee does not list.
+- Philips Hue: optional mode for brighter colours in Direct V2.
+- SyncLight: richer colours.
+- Response smoothing at 0% is now instant: lights follow light and shadow on the next frame. Values from 50% up are unchanged.
+- New games start with the lights you already set up, and Lights setup shows only the light types you have.
+
+### Optimised
+
+- Screen capture and light output run apart from SimHub's game data updates, for smoother lights and less load on SimHub.
+- Lighter on older PCs: cockpit analysis gives the game the processor first and does less work per frame.
+- Smaller plugin: the cockpit detection files (about 60 MB) are downloaded once in the background.
+- More reliable updates, also when GitHub is slow, busy or its certificate is rejected by Windows.
+
+### Fixed
+
+- Some Govee lights freezing and restarting while driving.
+- SyncLight lights sometimes staying on after closing SimHub.
+- Lights dropping out for a moment in Forza.
+- Night detection in AMS2 taking tunnels and garages for night.
+- Saving settings could briefly hold up the plugin while driving.
+- A Nitro warning at startup when SimHub devices were not ready yet.
+- The license server status flickering between "checking" and online.
+
+## 1.24.6 — 2026-11-15
+
+- Fixed an issue that could leave SimHub stuck on “Loading Cockpit Auto Ambient Light UI…” during startup.
+- Fixed a potential freeze when switching Philips Hue modes or changing light selections.
+
 ## 1.24.5 — 2026-11-13
 
 - When an automatic update is ready, a notice offers Update and restart now or When I close SimHub. Choosing later keeps the session running and activates the new version on the next start, with a reminder on Home and Updates.
