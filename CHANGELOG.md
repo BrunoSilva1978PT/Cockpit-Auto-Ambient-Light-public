@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.25.1 — 2026-12-07
+
+### Optimised
+
+- Without a SimHub licence, the lights now follow light and shadow as quickly as with one: about 30 updates a second instead of 10, while driving and while parked.
+
 ## 1.25.0 — 2026-12-06
 
 ### New
