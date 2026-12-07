@@ -4,7 +4,7 @@
 
 ### Optimised
 
-- Without a SimHub licence, the lights now follow light and shadow as quickly as with one: about 30 updates a second instead of 10, while driving and while parked.
+- Without a SimHub licence, the lights now follow light and shadow as quickly as with one: they update with every captured frame (about 30 a second, the limit of SimHub's screen capture) instead of 10 times a second, while driving and while parked.
 
 ## 1.25.0 — 2026-12-06
 
