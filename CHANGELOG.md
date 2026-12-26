@@ -1,5 +1,57 @@
 # Changelog
 
+## 1.26.0 — 2026-12-26
+
+### Privacy
+
+- New Maintenance → Privacy: the plugin asks once what it may share, and you can change it at any time. Nothing extra is sent unless you allow it.
+- You can allow device statistics (the kinds of light you use, never your name, email or settings) and car masks (one small game image per car, to improve detection for everyone). The EULA has the details.
+
+### New
+
+- Support tickets inside the plugin (with a license): describe the problem, attach the files that help and read the answers there and by email. Keys and passwords are taken out first.
+- Different brightness and colour by day and at night (Light response, off by default), for all games or per game.
+- Dashboard displays and lights (Light response, experimental, off by default): leaves out the glow of the dashboard and lit buttons, so it no longer changes your lights.
+- Mirrors and cameras (Light response, off by default): choose whether they count in the cockpit light.
+- Headlights from behind: choose which lights react.
+- Pit limiter reminder (Effects → Pit limiter, off by default): your lights blink when you leave the pits with the limiter still on, in the colour and speed you choose.
+- Mask editor: polygon tool, image brightness and a Mirrors and cameras layer.
+- What's new after an update, and a short tour of the plugin from Home.
+- Correct translation (sidebar): click a text on the page that sounds wrong, correct it, and send it for a next version if you want.
+- Setup check warns when lights share an Ambient Lights position, with one button to fix it, and when no light of a type follows the cockpit.
+- A basic mask is used when no good one can be learned for a car, and the plugin says why.
+
+### Improved
+
+- More accurate cockpit detection, also on triple and ultrawide screens: car body seen through the glass stays out, and mirrors and camera screens are found.
+- Masks are learned by day and checked a second time, never in the garage or pit lane in games that tell where the car is. A mask learned at night is replaced as soon as it is day.
+- Your masks keep working and improve by themselves the next time you drive each car by day. Locked and edited masks are not analysed again.
+- Painted cockpit parts are found faster and in more cars.
+- Night is recognised from the picture in every game, also on floodlit tracks, so its options per game are gone.
+- The lights keep following light and shadow below 5 km/h, and a pause under 3 seconds no longer flashes the idle theme.
+- Night masks are easier to see in Diagnostics and the Car Mask page, with a Mask opacity slider in Diagnostics.
+- The Light response page is split into four areas. The options and their values are the same.
+- New Govee devices join every lights setup by themselves.
+
+### Optimised
+
+- The mask analysis runs in its own 64-bit helper program: half the time, much less of SimHub's memory and more processor left for the game.
+- Less work for the lights: colours are worked out only when something changes, and WLED and SyncLight get fewer messages.
+
+### Fixed
+
+- Lights lagging or stopping for many seconds in races while SimHub was busy.
+- Recalibrate staying at "Learning a new mask" for good, or showing the idle theme for a few seconds.
+- Govee Direct holding up SimHub when the lights changed between the theme and the cockpit, or keeping its port after closing.
+- Painted cockpit parts not found when they fill much of the view, such as in the Porsche 963 on triple screens.
+- Mask recordings of triple screens stopping after about 10 seconds.
+- A rare SimHub crash with a slow SyncLight USB controller, and a rare clash when changing a setting while driving.
+- Updates no longer use PowerShell to remove the previous plugin file.
+
+### Other
+
+- The mask history is now in Documents\CockpitAmbientLight\Masks. It is moved there by itself.
+
 ## 1.25.1 — 2026-12-07
 
 ### Optimised

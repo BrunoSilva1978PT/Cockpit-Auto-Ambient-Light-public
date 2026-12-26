@@ -46,7 +46,34 @@ own terms.
 
 This EULA only covers Cockpit Auto Ambient Light.
 
-## 5. Updates and Termination
+## 5. Data
+
+To activate and check a license, the plugin sends the activation server the
+email used for the purchase, a code derived from the PC, the PC name and the
+plugin version. These are used only to manage licenses.
+
+Two more kinds of data are sent only if you allow them, in the plugin's privacy
+choices (Maintenance → Privacy), and you can withdraw that at any time:
+
+- device statistics: once a day, for each kind of light in use, the connection
+  and the light model, with a code for the installation that the activation
+  server can link to the license. No name, email, game images or settings;
+- car masks: for each car the plugin learns, one small game image, its cockpit
+  mask and the game and car names. The image can show what the game shows on
+  screen. Used only to improve cockpit detection.
+
+If you correct a translation with "Send it too" ticked, the corrected text, the
+language, the plugin version and your license or trial are sent. Your
+corrections may be used in the plugin, for everyone.
+
+Bruno Silva, the author of the plugin, is responsible for this data. Device
+statistics, car masks and corrected translations are kept for up to 24 months
+and deleted sooner when you withdraw your permission and ask for it. Data is
+never sold or passed to anyone else. To get a copy of your data, have it
+deleted or ask anything about it, write to the support email address shown in
+the plugin.
+
+## 6. Updates and Termination
 
 The author may update, discontinue, restrict, or remove public releases at any
 time.
@@ -55,7 +82,7 @@ This license terminates automatically if you violate this EULA. Upon
 termination, you must stop using the software and delete all copies in your
 possession or control.
 
-## 6. No Warranty
+## 7. No Warranty
 
 The software is provided "as is" and without warranty of any kind, whether
 express, implied, statutory, or otherwise.
@@ -64,13 +91,13 @@ The author does not warrant that the software will be error-free, uninterrupted,
 compatible with every SimHub version, compatible with every device, or suitable
 for any particular purpose.
 
-## 7. Limitation of Liability
+## 8. Limitation of Liability
 
 To the maximum extent permitted by applicable law, the author is not liable for
 any direct, indirect, incidental, special, consequential, punitive, or other
 damages arising from use of, inability to use, installation of, or reliance on
 the software.
 
-## 8. Rights Reserved
+## 9. Rights Reserved
 
 All rights not expressly granted in this EULA are reserved by the author.

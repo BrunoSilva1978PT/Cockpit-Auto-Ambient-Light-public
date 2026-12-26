@@ -28,11 +28,15 @@ Nitro Concepts IMMERSION LED (experimental) uses the box installed under SimHub 
 
 USB addressable LEDs (SyncLight / DX Light, experimental) are driven straight over USB by the plugin, without SimHub Ambient Lights, an Effects index or the vendor app. Controllers are found and reconnected automatically and report their own LED count; split each one into zones on Hardware, the same way as WLED.
 
-The plugin does not rewrite SimHub Ambient Lights effect indexes. Each native lamp or segment should have its own unique Effects index in SimHub, otherwise multiple endpoints can share one output slot and appear to ignore their cockpit zone or alert assignment. Direct network devices and Nitro do not use Ambient Lights Effects indexes.
+Each native lamp or segment needs its own position (Effects index) in SimHub Ambient Lights. SimHub starts every new light at position 1, and lights on the same position always show the same colour and brightness, so they appear to ignore their cockpit zone or alert assignment. Home's Setup check and Lights setup name the lights that share a position; Make positions unique gives each its own after you confirm the list of changes. Direct network devices and Nitro do not use Ambient Lights positions.
 
 Each output type on the Lights setup tab has its own Enabled / Disabled for this profile switch. Turning a type off disables its driving output without deleting saved selections, zones, brightness limits, fixed outputs or alert permissions. Nitro keeps its dedicated profile opaque and black rather than handing it to other effects. Global themes use enabled hardware independently of these driving-profile switches.
 
 ## First setup
+
+A new install opens First setup by itself. It takes you through the pages below in 5 steps: monitors, profiles and layout, lights and modes, which lights follow the cockpit, and done. Run first setup on Home starts it again at any time. The list below has the same steps in more detail, and the optional ones.
+
+Take the tour, also on Home, shows how to use the plugin and where things are, on the real pages. After an update, What's new shows the new things in the same way. Updates has a button to see them again.
 
 1. Update SimHub to the latest available version before troubleshooting or reporting setup issues. Older builds can expose different Ambient Lights capture, effects or device behaviour.
 
@@ -72,6 +76,8 @@ Cockpit Auto Ambient Light is paid software with an online live-output trial per
 
 The trial uses short online leases from the activation API. If the internet or API is unavailable, live output keeps running only until the current lease expires; after that, all configuration pages stay available, but live cockpit output and alert effects stop. Selected lights are held on the configured idle theme until the plugin can confirm remaining trial time or is activated.
 
+This license is separate from SimHub's own: a SimHub license does not include Cockpit Auto Ambient Light.
+
 ### Activate this PC
 
 Buy lifetime access through the Ko-fi product page, then enter the same Ko-fi checkout email on the License page. Use Send activation code, check that email inbox, then enter the 6-digit code to activate this PC. The email is locked after activation so the local activation stays tied to the purchase account.
@@ -106,11 +112,19 @@ The License page shows the current activation status and refreshes it automatica
 
 If recovery is unavailable, the wrong email was used, or a transfer needs an exception, use Contact support or Copy support info from the License page, or email bruno.1978@gmail.com.
 
+### Privacy
+
+The plugin asks once whether to share device statistics and car masks; nothing is sent until you answer. Device statistics are the connection and model of each kind of light in use, once a day. Car masks are, for each learned car, one small game image, its mask and the game and car names, used only to improve detection. Change the answers in Maintenance → Privacy.
+
 ## Cockpit mask learning
 
-The mask separates the cockpit (dashboard, frame, pillars) from the outside world seen through the windows. It is learned automatically while you drive and stored per game and car, so the next session with that car starts from the saved mask. While you drive, the plugin keeps checking it in the background and replaces it when a better result is confirmed. Small isolated specks inside the cockpit are cleaned up automatically.
+The mask separates the cockpit (dashboard, frame, pillars) from the outside world seen through the windows. It is learned automatically while you drive and stored per game and car, so the next session with that car starts from the saved mask. While you drive by day, one or two more analyses check it; then it is finished and stays until the view changes. Small isolated specks inside the cockpit are cleaned up automatically.
 
 The first time you drive a car, the lights react straight away using the lower part of the view, where the dashboard usually is, until the learned mask is ready after about 20 seconds of driving. Track ambience starts with the learned mask.
+
+Masks are learned by day. In the dark, even on a floodlit track, the windows, the car body and the painted parts cannot be told apart, so a mask learned at night is only temporary: as soon as it is day the car is learned again by itself, as Recalibrate does, and nothing learned at night is kept. Until then it is looked at again a few times at most, each time where the track is lighter, to add windows that were black before. A mask learned by day stays at night; only a change of FOV, seat or view makes a new one there. Diagnostics and the Car Mask page show a night mask over a brightened picture with lighter colours, so the car can be made out under it.
+
+If no good mask can be learned, the lights use a basic mask: the parts of the screen that move like the track are the outside, and the rest is the cockpit. Track ambience and the day and night detection work with it, without separate windows. It is not saved on the Car Mask page or shared. If the camera shakes too much for that, only the lower part of the view is used. The setup check on Home says why. The full mask is tried up to 4 times each time you enter the car and replaces the basic one by itself; Recalibrate tries again at once.
 
 In Le Mans Ultimate and rFactor 2 the mask is stored per real car model, so every team and livery of the same car shares one mask instead of learning it again for each entry. Masks already saved for a team are reused for that model.
 
@@ -118,15 +132,17 @@ A stable game plus car change saves the previous mask, loads the new car's store
 
 ### FOV, seat and camera changes
 
-A reference of the camera framing is saved with each mask. If you change FOV, seat position or cockpit view, the plugin notices within a few seconds of driving and learns the mask again for the new framing, even after restarting SimHub. Menus, pauses and replays do not count as a camera change.
+A reference of the camera framing is saved with each mask. If you change FOV, seat position or cockpit view, the plugin notices after about 30 seconds of driving and learns the mask again for the new framing, even after restarting SimHub. Menus, pauses, replays and a camera that moves for a few seconds and comes back do not count as a camera change.
 
-When the car has a locked mask, a mask for the new framing is learned meanwhile, and the locked one comes back as soon as its framing does.
+A locked mask is the exception: it stays in use and is never replaced automatically, by day or by night. If the view no longer seems to match it, the Car Mask page says so; unlock it or use Recalibrate after changing FOV, seat or view.
 
-While a new mask is still being learned, an early result that suddenly looks very different is held back until the full analysis confirms it, so a brief bad moment does not replace a good mask. The final refinement of a mask may adjust it but not rewrite it: one that would turn much of the dashboard area into track is discarded, the mask stays as it was, and the refinement is tried again later while you drive. When later driving keeps showing a local mistake in a finished mask, such as a strip of dashboard marked as track, the plugin checks it again with depth and corrects it only if both agree, at most twice per car in a session.
+While a new mask is still being learned, an early result that suddenly looks very different is held back until the full analysis confirms it, so a brief bad moment does not replace a good mask. The final refinement of a mask may adjust it but not rewrite it: one that would turn much of the dashboard area into track is discarded, the mask stays as it was, and the refinement is tried again later while you drive. By day a car gets two or three analyses and then its mask is finished: the plugin leaves it alone and only watches whether the view changes. A change of FOV, seat or view, Recalibrate or an update that improves the analysis makes a new one.
 
 ### See the learned mask
 
 Turn on Show mask in Diagnostics → Mask snapshot to see the active mask over the last driving frame: cockpit in green, the left window in blue, the windscreen in amber, the right window in purple and any other exterior in red. It only updates from frames taken while driving, because menus and pauses do not show the cockpit. A new mask appears there once it is finished: the lights start using its first version a few seconds earlier, while the final pass is still running.
+
+Until the car is driven with the mask in use, Show mask draws it over the image saved with it, the same one the Car Mask page shows. Mirrors and camera screens are white, or green when they count as cockpit. Mask opacity, next to it, sets how strongly the mask covers the picture. Day and night pictures each keep their own value, also on the Car Mask page.
 
 ### Best results
 
@@ -141,6 +157,8 @@ Recalibrate also unlocks a locked mask. The earlier masks stay on the Car Mask p
 ### Car Mask page: history, lock and editor
 
 Car Mask in the sidebar keeps the last 10 masks of each car, each with an image of the game taken while you drove with it, and works without the game running. Use it only when a car's mask stays wrong, for example mirrors or fenders read as cockpit. Use and lock picks a mask for the car: no automatic correction changes a locked mask, and no painted parts are learned on it. Edit opens the mask over its image: paint each layer with the brush or a rectangle, and the right button puts back the mask as it was. Saving adds the edited mask to the history and locks it; the original stays. Unlock returns the car to automatic learning with the mask in use. Delete removes a mask and its image; the mask in use and the locked one cannot be deleted.
+
+The editor can also paint a polygon: click each corner, then the first corner again, double-click or press Enter to fill it. Image brightness only makes a dark image easier to see. The Mirrors and cameras layer marks mirrors and camera screens; Light response decides whether they count.
 
 ## Lighting modes
 
@@ -160,25 +178,45 @@ One shared detector estimates illumination colour for All, every cockpit zone an
 
 ### Painted cockpit parts
 
-Large painted parts, such as the yellow or beige headrests of many prototypes, show their own colour in any light and tint the lights. With Painted cockpit parts on in Light response (off by default, per game), they keep counting for brightness but their colour is replaced by the colour of the rest of the cockpit. They are found per car while driving by day, after about half a minute, and saved with its mask: a part must be large and add more colour than the light on the cockpit explains, and a part of a weak colour needs its pair on the other side, as headrests have. Buttons, small trims, grey parts tinted by the sky or a low sun and passing lights are left out. Nothing new is learned in the dark or under a blue-to-purple cabin night light, but parts learned by day stay. Show painted parts in Diagnostics marks them in pink.
+Large painted parts, such as the yellow or beige headrests of many prototypes, show their own colour in any light and tint the lights. With Painted cockpit parts on in Light response (off by default, per game), they keep counting for brightness but their colour is replaced by the colour of the rest of the cockpit. They are found per car while driving by day, after 15 seconds to a minute, and saved with its mask: a part must be large and add more colour than the light on the cockpit explains, and a part of a weak colour needs its pair on the other side, as headrests have. Buttons, small trims, grey parts tinted by the sky or a low sun and passing lights are left out. They are learned by day only: at night nothing is learned or dropped, and parts learned by day stay. Show painted parts in Diagnostics marks them in pink, and a line under the mask says whether they are being learned, how far, how many were found, or that it waits for daylight.
+
+### Mirrors and cameras
+
+Only mirrors and camera screens inside the cockpit count here. Those in a window, such as door mirrors, are treated as part of that window and never count as cockpit.
+
+Mirrors and camera screens are found per car with its mask. With Mirrors and cameras on in Light response (off by default, per game), they count as part of the cockpit; off, the cars and scenery passing in them do not change the lights. Show mask in Diagnostics and the Car Mask page show them in white when they are left out and in green when they count.
+
+### Dashboard displays and lights (experimental)
+
+The dashboard displays, lit buttons and warning lights shine by themselves: their light does not come from outside, but it can raise the lights and change their colour, above all at night. With this on, the plugin finds them while you drive and leaves them out, so the lights follow only what falls into the cockpit.
+
+The night decides: what stays lit in the dark is found in about a minute of driving and saved with the car's mask. By day only clearly bright displays are left out, until the first night replaces them. Another FOV, seat or view starts again. Show mask in Diagnostics marks what is left out in yellow.
 
 ### Track ambience (optional)
 
 In Cockpit zones / triples mode, Track ambience is an independent lamp zone, not another left/centre/right cockpit split. The amber outline on the Lights map shows its full-capture source; it is selectable in both single-screen and triple-screen layouts. It learns the parts of the full capture that repeatedly change structure while driving, and combines six hidden screen regions so one bright area cannot dominate the result. Learning works progressively by day or night: darkness or temporarily static scenery keeps previous evidence instead of erasing it. Blocks already classified as cockpit are accepted only when stronger repeated motion and nearby support indicate that they are really track scenery. Assign it explicitly to a lamp or LED zone on the Lights setup tab; All never includes it, and leaving it unassigned has no effect on existing cockpit output. Its brightness uses a fixed response curve rather than adaptive exposure. Track ambience boost in Light response controls that curve independently: 0% sends the raw Track mask brightness, 100% keeps the default response, and higher values strengthen it. Its colour follows the same Surface colour protection choice as All and the cockpit zones; it uses the same cool/neutral/warm-white filter and the same Colour amount and Colour warmth controls. Because it only sees pixels, it can still react to headlights, fog, illuminated signs and track floodlights, especially at night.
 
-Track ambience is everything in the learned mask that is not cockpit, windows included. For more localised light, a lamp can instead follow Track ambience left window, Track ambience windscreen or Track ambience right window. The plugin finds them automatically from the mask: the windscreen is the large opening across the middle of the view, and every opening left or right of it (side, vent or quarter windows, mirrors) belongs to that side. Side windows are not always on screen; it depends on the car, your FOV and the screen's aspect ratio. A window that is not visible follows the whole Track ambience, so the lamp never goes dark. Diagnostics → Show mask colours the left window blue, the windscreen amber, the right window purple and any other exterior red.
+Track ambience is everything in the learned mask that is not cockpit, windows included. For more localised light, a lamp can instead follow Track ambience left window, Track ambience windscreen or Track ambience right window. The plugin finds them automatically from the mask: the windscreen is the large opening across the middle of the view, and every opening left or right of it (side, vent or quarter windows, mirrors) belongs to that side. Side windows are not always on screen; it depends on the car, your FOV and the screen's aspect ratio. A window that is not visible follows the whole Track ambience, so the lamp never goes dark. Diagnostics → Show mask colours the left window blue, the windscreen amber, the right window purple and any other exterior red. An open car or a single-seater with a halo has no side windows: everything outside is exterior.
 
 ### Light response profiles
 
-Brightness boost, Track ambience boost, response smoothing, Surface colour protection, Colour amount, Colour warmth, Dark-mode cockpit blend start, Dark cutoff and Headlights from behind are configured on the Light response page. The current game profile loads from the game selected by SimHub, so these values can be edited before live telemetry starts. When a game is selected for the first time, the plugin creates its Light response profile from the Global Light response settings in the background. Keep Brightness boost at 100% and smoothing at 50% for the default response. Lower smoothing means a faster, more aggressive response, while higher smoothing slows transitions for trucks, open cockpits or games with rapid shadow changes. Brightness boost controls the adaptive exposure gain of the cockpit zones only, not its response speed. Lower values keep cockpit output closer to the raw mask brightness; higher values make the cockpit lights reach maximum brightness with a lower mask percentage. Track ambience boost is independent: 0% sends raw Track mask brightness, 100% keeps its default fixed-curve response, and higher values strengthen only Track ambience. It never enables adaptive min/max exposure for Track ambience. Response smoothing controls how quickly transitions occur for both outputs. Enable advanced smoothing to set Brightening and Darkening separately under Brightness smoothing, with an independent Colour smoothing slider. All three use the same 0–100% scale: higher values mean slower, smoother response. Brightening controls increases in brightness; Darkening controls decreases. For fast tunnel darkening, lower Darkening. For a smoother return to sunlight, raise Brightening. Colour smoothing independently controls how quickly the colour changes, so a slower colour transition does not require slower brightness response. First use inherits this profile's current Response smoothing; equal values preserve the normal response. The normal slider is saved and disabled while advanced mode is active. Turning advanced mode off restores it without losing the advanced values. Advanced response applies while driving; parked brightness protection is unchanged. The mode and its values are included when copying, importing or exporting a Light response profile. Dark-mode cockpit blend start controls when that game's adaptive cockpit brightness starts layering over the dark-mode base colour. Dark cutoff drops very low cockpit output to the bottom of each light's brightness range: off at a 0% minimum, or its configured minimum otherwise, with a short soft ramp above the cutoff. Mask learning is unchanged by these sliders. Use Copy from on the Light response row to apply another game's response profile, or the Global Light response profile, to the current game only. The confirmation dialog lists the values that will be replaced and Lights setup selections are left unchanged.
+Brightness boost, Track ambience boost, response smoothing, Surface colour protection, Colour amount, Colour warmth, Dark-mode cockpit blend start, Dark cutoff and Headlights from behind are configured on the Light response page. The current game profile loads from the game selected by SimHub, so these values can be edited before live telemetry starts. When a game is selected for the first time, the plugin creates its Light response profile with the default values in the background. Keep Brightness boost at 100% and smoothing at 50% for the default response. Lower smoothing means a faster, more aggressive response, while higher smoothing slows transitions for trucks, open cockpits or games with rapid shadow changes. Brightness boost controls the adaptive exposure gain of the cockpit zones only, not its response speed. Lower values keep cockpit output closer to the raw mask brightness; higher values make the cockpit lights reach maximum brightness with a lower mask percentage. Track ambience boost is independent: 0% sends raw Track mask brightness, 100% keeps its default fixed-curve response, and higher values strengthen only Track ambience. It never enables adaptive min/max exposure for Track ambience. Response smoothing controls how quickly transitions occur for both outputs. Enable advanced smoothing to set Brightening and Darkening separately under Brightness smoothing, with an independent Colour smoothing slider. All three use the same 0–100% scale: higher values mean slower, smoother response. Brightening controls increases in brightness; Darkening controls decreases. For fast tunnel darkening, lower Darkening. For a smoother return to sunlight, raise Brightening. Colour smoothing independently controls how quickly the colour changes, so a slower colour transition does not require slower brightness response. First use inherits this profile's current Response smoothing; equal values preserve the normal response. The normal slider is saved and disabled while advanced mode is active. Turning advanced mode off restores it without losing the advanced values. Advanced response applies while driving; parked brightness protection is unchanged. The mode and its values are included when copying, importing or exporting a Light response profile. Dark-mode cockpit blend start controls when that game's adaptive cockpit brightness starts layering over the dark-mode base colour. Dark cutoff drops very low cockpit output to the bottom of each light's brightness range: off at a 0% minimum, or its configured minimum otherwise, with a short soft ramp above the cutoff. Mask learning is unchanged by these sliders. Use Copy from on the Light response row to apply another game's response profile, or the Global Light response profile, to the current game only. The confirmation dialog lists the values that will be replaced and Lights setup selections are left unchanged.
+
+### Different brightness and colour by day and at night
+
+Off, the same Brightness and Colour settings count day and night. Switched on, two buttons, Day and Night, choose which values the same controls show and change. The night starts as a copy of the day. The page opens on the values in use now, and the lights take about ten seconds to go from one to the other. Each Light response profile, Global or per game, has its own choice. Night comes from Night detection, or from Dark mode when it is on.
 
 ### Headlights from behind
 
-On the Light response page, Headlights from behind lights the cockpit at night as a car closes in from behind, like its headlights reaching into your car. Every light that follows the cockpit gets brighter in its own colour, so it keeps matching the screen, gradually from Starts at up to Max extra light at Full light at, then goes back as the car moves away. A near-black cockpit has no colour to brighten and gets the headlights' white light instead, so it shows even when the cockpit is dark. It never makes a light darker, and a light already at its maximum (or at its own brightness range maximum) gets nothing more. The Dark mode colour is left as it is: a light that only shows Dark mode does not change. Night comes from Night detection, or from Dark mode when it is on; the Night line shows the hours and whether it is night now. Distance is measured along the track and cars in the pits are ignored. Only Le Mans Ultimate and rFactor 2 report the other cars' headlights: there, Only if its headlights are on ignores a car with its lights off, and a flash of its lights gives two short bursts at Max extra light while the car is within Starts at. Other games use the distance alone. These settings are part of each game's Light response profile, so it can be on in one game and off in another (for example off in a game that already shows the headlights in the cockpit). For a separate light that signals the car behind, use Gap behind in Effects. Preview works in or out of a game: it shows a dark night cockpit, a car closing in, staying close and leaving, then a flash of its lights when that option is on.
+On the Light response page, Headlights from behind lights the cockpit at night as a car closes in from behind, like its headlights reaching into your car. Every light that follows the cockpit gets brighter in its own colour, so it keeps matching the screen, gradually from Starts at up to Max extra light at Full light at, then goes back as the car moves away. A near-black cockpit has no colour to brighten and gets the headlights' white light instead, so it shows even when the cockpit is dark. It never makes a light darker, and a light already at its maximum (or at its own brightness range maximum) gets nothing more. The Dark mode colour is left as it is: a light that only shows Dark mode does not change. Night comes from Night detection, or from Dark mode when it is on; the Night line shows whether it is night now. Distance is measured along the track and cars in the pits are ignored. Only Le Mans Ultimate and rFactor 2 report the other cars' headlights: there, Only if its headlights are on ignores a car with its lights off, and a flash of its lights gives two short bursts at Max extra light while the car is within Starts at. Other games use the distance alone. These settings are part of each game's Light response profile, so it can be on in one game and off in another (for example off in a game that already shows the headlights in the cockpit). For a separate light that signals the car behind, use Gap behind in Effects. Preview works in or out of a game: it shows a dark night cockpit, a car closing in, staying close and leaving, then a flash of its lights when that option is on.
+
+Choose lights sets which lights get it. By default every light that follows the cockpit does. The choice is saved in the Light response profile.
 
 ### Lights setup profiles
 
 Light selections, cockpit zones, cockpit max brightness limits, unselected fixed outputs, per-lamp dark-mode routing and per-lamp alert permissions can be saved per game on the Lights setup tab. Driving brightness is under Output brightness on Home and is shared by every game and Streaming, regardless of the selected profile. Dragging Driving brightness temporarily previews white at the chosen level on enabled, non-excluded outputs, even without a game. Release the slider to save and resume normal output. This preview does not change the Idle master or the idle theme. The current game profile loads from the game selected by SimHub. When a game is selected for the first time, the plugin automatically creates that game's Lights setup profile from the Global settings in the background. With no active game, changes on the Lights setup tab edit those Global settings for future games. This lets truck, car and other simulator layouts use different lamp routing without creating separate settings per vehicle. Use Copy from on the Lights setup row to apply another game's profile, or the Global Lights setup profile, to the current game only. The copy replaces selected endpoints, zones, output ranges, fixed unselected output, dark-mode routing and alert permissions; Light response, global driving brightness and cockpit masks are left unchanged. If Hue backend IDs differ between Native V1 and Direct V2, the plugin translates matching endpoint settings when the current bridge/area map is available.
+
+A new install starts with Global for both Lights setup and Light response: one lights setup and one light response for every game. Switch either to Per game when a game needs its own.
 
 One thing is never per game: how the Adalight, WLED, SyncLight USB and Nitro strips are split into zones — the zone count, each zone's LED range and its name. Those describe where the strip is physically mounted, so they are configured on Hardware, shared by every game and by both profile modes, and copying a Lights setup profile does not change them. Everything each zone then does is part of the profile as usual.
 
@@ -195,6 +233,8 @@ Colour is never the only indication. Every device card also shows a written stat
 ### Setup check
 
 Home shows a Setup check block only while the plugin can confirm something to fix: a screen chosen for capture that is not connected (for example after turning NVIDIA Surround on or off), screen capture that delivers no picture for several seconds while the lights need it, a SyncLight controller that is unplugged or in use by another app, a Nitro box disabled in SimHub or disconnected, an Elgato light offline, a WLED device that missed two status checks in a row, a Hue entertainment area that is not streaming or not paired, and the Govee LAN port in use by another app. Each line says what is wrong and what to do; its button closes the other app or opens the page where it is fixed. Notes in blue are not problems: they say when the cockpit of the car is still being learned, or was learned at night.
+
+It also names lights that share a SimHub Ambient Lights position, and warns when no light of a type follows the cockpit in a lights setup, so those lights only show alerts and fixed colours. Press GOT IT when that is on purpose.
 
 ### Philips Hue backends
 
@@ -244,6 +284,8 @@ The plugin manages and rebuilds its own SimHub layers. Manual edits to generated
 
 Live driving uses cockpit or VR output. After pause, replay, menus, no game, waiting for data or no learned mask, the plugin keeps the idle theme until the first ignition, engine, RPM or movement signal arms live cockpit output. Once armed, stopping the car or switching ignition off does not by itself return to idle; the cycle resets when runtime becomes unavailable again.
 
+SimHub can report a pause for a moment while driving when the game data stalls. A pause shorter than 3 seconds that begins while driving keeps the lights as they are.
+
 Hold idle theme can be bound to a button on the Controls page. It temporarily keeps available theme endpoints on the selected Hold idle theme until pressed again, even while driving. Choose it on Themes; Same as idle theme keeps the existing behaviour and follows the normal idle theme selection. It needs at least one light ticked for cockpit output.
 
 ### Music mode
@@ -267,6 +309,8 @@ Automatic experimental VR detection checks OpenXR Toolkit's running app and Stea
 ### Govee devices
 
 Govee devices are grouped by SimHub controller/device, but each segment is listed as its own selectable light endpoint. Use Identify per segment to map the physical layout.
+
+A new Govee Direct LAN device joins every lights setup at once and follows the whole cockpit, until you change it on Lights setup.
 
 ### Govee Direct LAN compatibility
 
@@ -434,6 +478,8 @@ Low fuel can use percent or liters. There are separate low and critical threshol
 
 Redline uses SimHub's current car/gear redline automatically. Pit limiter alternates between two user colours and can either flash all accepted lamps together, which is the most compatible option, or use cockpit zones so left-side zones start on Colour 1 while right-side zones start on Colour 2. Engine start offers Warm afterglow, Hard flash, Ignition burst or Voltage dip when SimHub reports the engine starting. Voltage dip briefly dims the current light output and restores it, keeping its colour to imitate the starter drawing power. Animations that use repetitions allow up to 10; millisecond timing sliders use 25 ms steps.
 
+The Pit limiter section also has a reminder, off by default. When you leave the pits with the limiter still on, the lights that accept Pit limiter blink until you switch it off. It has its own colour and blink speed, and Preview reminder shows it without driving. It does nothing in games that do not tell whether the limiter is on, such as Assetto Corsa.
+
 ### Impact, best lap, position and DRS
 
 Impact flashes and fades out on contact: a sudden jolt in the car's acceleration, or new damage reported by the game. Braking and cornering change acceleration gradually and do not count. Sensitivity sets how strong the jolt must be, in G, and the reading next to it shows the strongest jolt of the last 10 seconds while the panel is open, even before Impact is on a light, to help set it; raise it if kerbs set the effect off. Games without acceleration data use a sudden loss of speed instead, and the pits are ignored. Best lap blinks when a lap beats your best lap of the session; the first timed lap only sets the reference. Position gained / lost blinks green after an overtake and red after losing a place in a race, ignoring the pits and standings jumps of more than three places. DRS is steady while DRS is open and can blink while it is available, in games that report DRS to SimHub. These four effects sit high in the priority order so a continuous effect does not hide them; turn them on per light in Lights setup.
@@ -470,21 +516,39 @@ Preview buttons play the selected effect on endpoints that accept that effect. A
 
 Dark mode control chooses Automatic, Manual, Follow Lovely or Follow DNR for ON/OFF. In Automatic and Manual, Colour source independently chooses Local colour, Lovely Plugin, Daniel Newman Racing or Cockpit night light (auto). Follow Lovely and Follow DNR always use that plugin's colour, with the local colour as fallback. Cockpit night light (auto) reads the colour of the cabin night light from the cockpit on screen at night: many endurance cars light the cabin in one colour, often blue, and Dark mode then uses that colour. Only blue to purple counts: amber, yellow, white, green and red at night come from dash displays, instrument lights and track lighting, also in cars that have no cabin light, so they are ignored. The colour must hold for a few seconds before it is used; while none is found, Dark mode shows the fallback colour, or no base colour when that option is switched off. New settings default to Automatic with Local colour; existing settings keep their previous control and colour combination. External dark-mode effects can still run through SimHub even when this plugin is not the source.
 
-The Dark mode control and existing controller action toggle the actual output immediately for every source. In Automatic, Lovely or DNR mode, this creates a manual override until Resume source is pressed on the Dark mode page, the control source is changed, or a new session starts. Changing the colour source keeps that manual override and automatic confirmation timers. External plugin settings are preserved. In Manual mode, the manual state remains saved as before.
+The Dark mode control and existing controller action toggle the actual output immediately for every source. In Automatic, Lovely or DNR mode, this creates a manual override until Resume source is pressed on the Dark mode page, the control source is changed, or a new session starts. Changing the colour source keeps that manual override. External plugin settings are preserved. In Manual mode, the manual state remains saved as before.
 
 Automatic and Manual can use an external colour without following that plugin's ON/OFF state. With Follow Lovely or Follow DNR, the colour selector shows that plugin and cannot be changed. Returning to Automatic or Manual restores the previous independent colour choice. External colours are read even when that plugin's Dark mode is OFF. If the selected external colour is unavailable, the local fallback colour is used without changing the state. The effective colour and any colour fallback are shown on the page.
-
-Automatic uses the global in-game night schedule from Night detection, including intervals across midnight. Choose hours (00-23) and minutes (00-59) from the lists; no manual time entry is needed. Equal start and end times are not saved, and the previous schedule stays active until corrected. Supported clocks: iRacing, ACC, Assetto Corsa EVO, Le Mans Ultimate, F1 22-26, ETS2 and ATS. Fixed-time sessions and midnight are valid. Pauses, replays and menus do not make automatic decisions. Missing clock data holds the previous state; the PC clock is never substituted.
-
-In other games, such as Assetto Corsa Rally and Gran Turismo 7, the time of day provided by SimHub 9.13.9 or later is used when the game sends it. Otherwise visual detection applies.
-
-The plugin has one shared night detection, built from the schedule and visual detection below and set on its own Night detection page. It runs whatever the Dark mode control is, so Headlights from behind (Light response) can use it even when Dark mode is Manual or follows Lovely or DNR. The Dark mode page shows its hours and current state, with Edit night detection.
-
-Visual detection is experimental, off by default and saved per game. It is used only by Automatic when that game has no supported clock, for example AMS2. Track ambience supplies the main raw brightness measurement and is always used while visual detection is enabled. Use raw cockpit mask and Use headlights can be switched independently; disabling both leaves Track ambience only. The Game settings list identifies games with a supported clock and hides their unnecessary visual controls. Selecting a game edits its settings and does not change the active game. With the headlight hint enabled, headlights ON confirm night in 5 seconds unless the outside is clearly in daylight; with Use raw cockpit mask on, a bright cockpit with a dark outside, such as a tunnel or garage by day, does not count. Headlights OFF never mean day. Confirm night and Confirm day are saved per game, defaulting to 30 and 180 seconds. Choose night confirmation from 10-120 seconds and day confirmation from 30-300 seconds, in 5-second steps. The page shows the delays in use. Headlights OFF or unavailable use the full selected night delay. Capture must be fresh and the masks learned. Darkness is confirmed slowly and daylight needs longer confirmation, so brief shadows or floodlights do not immediately change the mode. Long tunnels and persistently floodlit tracks can still be misclassified. Disable the experiment or use the manual binding whenever needed. These settings do not change light selection, base brightness or alert priority.
 
 When dark mode is active, the lights stay on the selected dark mode colour until the cockpit brightness passes that game's Dark-mode cockpit blend start from Light response. The plugin still uses the selected dark mode colour as the base and layers cockpit light over it when the car passes brighter zones, so the base colour does not hide modest brightness changes.
 
 The Lights setup tab controls which endpoints accept dark mode. This can be enabled on selected cockpit lights or on unticked available endpoints, including Nitro zones, so only the lamps you choose receive dark-mode output.
+
+### Night detection
+
+Night detection finds out from the picture whether it is day or night, in every game. It looks at how much of what is seen through the windows is black: at night there is black around the headlights and the track lights, by day there is almost none, not even in the shade. The cockpit does not count, because it can be dark at noon. There is one answer for everything: the cockpit masks and painted parts, Dark mode in Automatic and Headlights from behind, whatever the Dark mode control is. The Night detection page and Diagnostics show it, with the share of the outside that is black.
+
+The picture has to show the change for 30 seconds, so a shadow, a bridge or a short tunnel does not change anything. Two things shorten this to 10 seconds, but never decide: the hour of the game, when it agrees with the picture, and headlights that are on, for the first night of a session only. In the pits neither of them hurries a night, because a dark garage looks like one.
+
+Night schedule (in-game time) sets the hours that count as night. It is the same for all games and may pass midnight. It only makes the change quicker in games that give their time: iRacing, ACC, Assetto Corsa EVO, Le Mans Ultimate, F1 22-26, ETS2, ATS and any other game whose time of day SimHub 9.13.9 or later sends. In the other games it changes nothing. The PC clock is never used.
+
+A new car has an answer once its first mask is learned; until then Automatic keeps the state of the manual control. Pauses, replays and menus hold the answer. A new session or a restart on the same track starts with the last answer until the picture has shown it again; the masks learn nothing from a day that is not confirmed yet. A tunnel longer than 30 seconds can count as night. The Dark mode binding can change the lights at any time.
+
+### Why the per-game options are gone
+
+Version 1.25.1 took night from the clock of the game. A game without a clock, such as AMS2, needed its own settings on the Night detection page, and without them Dark mode in Automatic never changed by itself. The picture now gives the answer in every game, with or without a clock, so there is nothing left to set per game. What was saved there is no longer used.
+
+Enable Track ambience detection: there is no switch any more. The picture is always read, in every game.
+
+Use raw cockpit mask: gone. A cockpit can be dark at noon, so its brightness says nothing about day or night.
+
+Use headlights: always used where the game reports them, but only to confirm the first night of a session sooner. Many drive with the lights on by day.
+
+Confirm night and Confirm day: now the same for every game, 30 seconds each, or 10 when the hour or the headlights help. Day used to take 3 minutes by default.
+
+Night schedule: still there, but it no longer switches night on by itself. It only makes the change quicker once the picture shows it. The hour decides alone only while the outside cannot be told apart in the picture, for example with a camera that shakes too much.
+
+To decide yourself when Dark mode is on, set Dark mode control to Manual, or use the Dark mode binding at any time.
 
 ### Base colour brightness
 
@@ -694,6 +758,8 @@ When native lights are used, the plugin saves the current SimHub Ambient Lights 
 
 Drive above walking speed in cockpit camera. The detector only learns while the car is moving so it can separate stable cockpit surfaces from the moving outside world. Disable heavy cockpit camera movement and move large overlays away from the cockpit area when possible. Diagnostics → Mask snapshot shows the learning state and, with Show mask on, the current result.
 
+In the pits the mask analysis waits until the car is back on track. Diagnostics → Mask snapshot shows what the game reports about the pits, which analysis is running and whether the camera view still is that of the mask.
+
 ### SimHub capture freezes in fullscreen
 
 This plugin uses SimHub's native screen capture library. If that capture freezes when a game enters the track in fullscreen mode, check the game executable Compatibility settings and leave Disable fullscreen optimizations off. Borderless/windowed mode is the usual fallback when a game blocks native screen capture.
@@ -704,11 +770,13 @@ Surface colour protection is the optional cool/neutral/warm-white filter shared 
 
 ### Plugin debug logs
 
-Enable the debug log on the Diagnostics tab only when troubleshooting. The plugin writes one startup-cleared plugin.log under Documents\CockpitAmbientLight\Logs, including capture, device, Hue sync, Music and output diagnostics.
+Enable the debug log on the Diagnostics tab only when troubleshooting. The plugin writes plugin.log under Documents\CockpitAmbientLight\Logs, including capture, device, Hue sync, Music and output diagnostics. Every start of SimHub begins a new file, and the logs of the last 5 starts are kept: plugin.previous.log is the one before, plugin.previous-2.log the one before that, and so on.
 
 ### Support recordings
 
-Diagnostics has two recordings for bug reports. Record light trace writes a CSV of how the measured cockpit brightness becomes light output; starting a trace clears the previous one, and mask images are saved next to it (latest 10 per game and car). Record mask capture records up to 30 seconds of the SimHub capture while driving into a ZIP for offline mask analysis. Bind Record mask capture on the Controls page to start or stop it without leaving the game, then use Open recordings folder to find the file.
+Diagnostics has two recordings for bug reports. Record light trace writes a CSV of how the measured cockpit brightness becomes light output; starting a trace keeps only the one before it, and mask images are saved next to it (latest 10 per game and car). Record mask capture records up to 30 seconds of the SimHub capture while driving into a ZIP for offline mask analysis. Bind Record mask capture on the Controls page to start or stop it without leaving the game, then use Open recordings folder to find the file.
+
+The lights blink red when a recording starts, green when it is saved and orange when it fails. In exclusive full screen the notice on the monitor cannot be seen.
 
 ### Restart light output
 
@@ -723,6 +791,20 @@ Factory reset also clears the saved masks and the mask locks. The masks and imag
 ### Diagnostics zones
 
 The Diagnostics brightness table shows Overall plus direct sampled zones: Left outer, Left inner, Center-left, Center-right, Right inner and Right outer. Left, Center and Right are still valid lamp selections, but they are combined outputs rather than direct diagnostic zones. Lower cockpit is shown separately with its left/center/right subzones. Track ambience is shown as one independent zone with a plain-language learning status, raw mask brightness, fixed-curve light output, accepted mask blocks, coverage across its six internal regions and current gain. Detailed per-region learning evidence remains in the diagnostic CSV for troubleshooting rather than being shown in the normal UI.
+
+### Correct a translation
+
+If a text sounds wrong in your language, press Correct translation at the bottom of the sidebar and click that text on the page. A small window shows it in English and in your language; correct it and press Save. Keep the marks in brackets. Search finds texts that are not on the screen, such as messages.
+
+Your corrections are used on this PC at once and stay after an update. With Send it too ticked, the text is also sent, so it can come with a next version once approved. You keep it either way. To go back to the text of the plugin, click the text again, or find it in My texts, and press Reset.
+
+### Support tickets
+
+With a license, the Support page is the quickest way to get help. Press New ticket, choose what it is about, write what happened and tick what to attach: the plugin and SimHub logs, the light trace, the mask of the car you drove last, and the settings and system details. See what is sent shows the exact files. Answers appear on the same page and by email.
+
+If support needs more, such as a light trace or a recording of up to 30 seconds, it asks for it in the ticket. Nothing more is recorded or sent until you allow it, and then it is taken on your next drive. Support can also offer a test version for your problem: it is installed only if you accept, and SimHub restarts to load it.
+
+Keys, passwords, MAC and email addresses and your Windows user name are removed before sending. Files are deleted from the server once they have been looked at, and at the latest a day after the ticket is resolved.
 
 ### Need help?
 

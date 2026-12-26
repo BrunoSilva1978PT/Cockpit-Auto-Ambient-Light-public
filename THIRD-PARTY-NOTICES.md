@@ -17,16 +17,15 @@ supported by SimHub unless separately stated by SimHub's owner.
 ## OpenCvSharp and OpenCV
 
 Cockpit mask refinement uses [OpenCvSharp 4.11.0.20250507](https://github.com/shimat/opencvsharp/tree/4.11.0.20250507)
-and its Windows x86 [OpenCV runtime](https://www.nuget.org/packages/OpenCvSharp4.runtime.win/4.11.0.20250507).
-The managed assembly is renamed and its native import name is changed to
-keep it isolated from other SimHub plugins. The downloaded native binary
+and its Windows x64 [OpenCV runtime](https://www.nuget.org/packages/OpenCvSharp4.runtime.win/4.11.0.20250507).
+Both run only in the plugin's 64-bit helper program. The downloaded native binary
 comes from the upstream package. OpenCvSharp and OpenCV are licensed under
 the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
 ## ONNX Runtime
 
 Cockpit depth analysis uses [ONNX Runtime 1.22.1](https://github.com/microsoft/onnxruntime/tree/v1.22.1)
-by Microsoft. The downloaded Windows x86 native binary comes from the upstream
+by Microsoft. The downloaded Windows x64 native binary comes from the upstream
 [NuGet package](https://www.nuget.org/packages/Microsoft.ML.OnnxRuntime/1.22.1).
 ONNX Runtime is licensed under the [MIT License](https://github.com/microsoft/onnxruntime/blob/v1.22.1/LICENSE).
 
@@ -34,9 +33,20 @@ ONNX Runtime is licensed under the [MIT License](https://github.com/microsoft/on
 
 Cockpit depth analysis uses the [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2)
 Small model, from the [ONNX Community export](https://huggingface.co/onnx-community/depth-anything-v2-small-ONNX/tree/c3b67641fd837b2368757101311e5d21e511441e/onnx).
-The model graph was adapted for x86 CPU inference without retraining or
+The model graph was adapted for CPU inference without retraining or
 requantization; the downloaded weights keep the original bytes. The model is
 licensed under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
+## .NET Runtime
+
+The helper program contains parts of the [.NET runtime](https://github.com/dotnet/runtime) by the .NET Foundation and
+contributors, licensed under the [MIT License](https://github.com/dotnet/runtime/blob/main/LICENSE.TXT).
+
+## Microsoft Visual C++ Runtime
+
+The helper program comes with unmodified Microsoft Visual C++ 2015-2022 runtime files (Redistributable Code of
+Visual Studio), copyright Microsoft Corporation, under the
+[Visual Studio license terms](https://visualstudio.microsoft.com/license-terms/).
 
 ## Lighting Devices and Services
 
