@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.26.1 — 2026-12-27
+
+### Improved
+
+- Car masks, only if you share them: a car driven with different FOV or seat positions now shares one image for each, and improved masks are sent sooner. This helps cockpit detection for everyone.
+
 ## 1.26.0 — 2026-12-26
 
 ### Privacy
