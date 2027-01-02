@@ -16,7 +16,8 @@
 
 ### Improved
 
-- Games keep more of their frame rate: the plugin takes its pictures of the screen in a way that costs less, and uses SimHub's screen capture only where that is not possible. An excluded light that followed the screen without an effect of its own now stays dark.
+- New screen capture: the plugin now uses Windows Graphics Capture instead of SimHub's own capture, so games keep more of their frame rate. SimHub's capture is used only where the new one is not possible.
+- While the plugin is on, SimHub's Ambient Lights is set to Effects only; your setting comes back when you switch the plugin off. An excluded light that followed the screen without an effect of its own now stays dark.
 - A locked mask counts for the FOV, seat and screens it was locked with, and comes back by itself when they are the same again.
 - A mask made with another car alongside is made once more when the way is clear.
 - Headlights from behind is easier to see when the lights are already strong, and follows Colour warmth.
