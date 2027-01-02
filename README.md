@@ -12,11 +12,12 @@ There is nothing to draw or calibrate. Choose your lights, drive in cockpit came
 
 **Lights that follow the cockpit**
 
-- Learns the cockpit of each car while you drive and remembers it for the next time.
+- Finds the cockpit, windows and mirrors of each car with a trained model while you drive, and remembers them for the next time.
 - Works with single, ultrawide and triple screens. All lights can follow the whole cockpit, or each one its own zone.
 - Can also give a light the scenery outside, as a whole or through the left window, the windscreen or the right window.
 - Brightness, colour and smoothing for all games or per game, and different by day and at night if you want.
-- Knows day from night by the picture, in every game, for Dark mode and for the glow of the headlights of a car behind.
+- Knows day from night by the picture, in every game and with nothing to set, for Dark mode and for the glow of the headlights of a car behind.
+- In VR, in flight games and with the outside camera of Farming Simulator, where no cockpit stays in place, the lights follow the whole picture.
 - Car Mask page with the last masks of each car, a lock and an editor, for the rare car that does not come out right.
 
 **Lights for everything else**
@@ -50,7 +51,7 @@ The [Guide](https://github.com/BrunoSilva1978PT/Cockpit-Auto-Ambient-Light-publi
 
 - Windows with the latest version of [SimHub](https://www.simhubdash.com/).
 - At least one of the lights above. SimHub's Ambient Lights is only needed for lights that connect through it.
-- A game played in cockpit camera, on the screen. In VR the lights show a theme instead.
+- A game played in cockpit camera. In VR the game must also be visible on your monitor; without that the lights show a theme.
 - An internet connection for the trial and to activate a license.
 
 ## Install and start
@@ -58,20 +59,20 @@ The [Guide](https://github.com/BrunoSilva1978PT/Cockpit-Auto-Ambient-Light-publi
 1. Download `Install-CockpitAutoAmbientLight.exe` from the [latest version](https://github.com/BrunoSilva1978PT/Cockpit-Auto-Ambient-Light-public/releases/latest) and run it.
 2. Open SimHub and turn the plugin on if SimHub asks.
 3. Open the plugin. The first setup opens by itself and helps you choose the screens and the lights.
-4. Drive in cockpit camera, by day the first time with each car. The lights react straight away and get more precise once the cockpit is learned, after about 20 seconds.
+4. Drive in cockpit camera, by day the first time with each car. The lights react straight away and get more precise once the cockpit is learned, after about 15 seconds of driving.
 
 New versions install by themselves and start with the next SimHub start. This can be turned off on the Updates page.
 
 ## Trial, license and privacy
 
-The plugin is paid software with a free trial on each PC, with everything working. A [lifetime license](https://ko-fi.com/s/156a48a0ce) covers one PC and can be moved to a new one. It is separate from the SimHub license.
+The plugin is paid software with a free trial on each PC, with everything working. A [lifetime license](https://caal.nolimit.pt/buy) covers one PC and can be moved to a new one. It is separate from the SimHub license.
 
 The plugin asks before it shares any device statistics or car masks, and the answer can be changed at any time in Maintenance → Privacy. The [EULA](EULA.md) says what is sent and why.
 
 ## Help
 
 - Look first at the setup check on Home and at Troubleshooting in the [Guide](https://github.com/BrunoSilva1978PT/Cockpit-Auto-Ambient-Light-public/blob/main/GUIDE.md).
-- With a license, open a ticket on the Support page of the plugin.
+- With a license, open a ticket on the Support page of the plugin. You can add short videos and photos.
 - Or [open an issue](https://github.com/BrunoSilva1978PT/Cockpit-Auto-Ambient-Light-public/issues) here. The Guide has the other contacts.
 
 ## Legal

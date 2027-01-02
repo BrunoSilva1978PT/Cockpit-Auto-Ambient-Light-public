@@ -1,5 +1,44 @@
 # Changelog
 
+## 1.27.0 — 2027-01-02
+
+### New
+
+- New cockpit detection with a trained model: windows, car body, mirrors and camera screens are found better, and a new car is ready after about 15 seconds of driving. Your cars are learned again by themselves the next time you drive them by day; locked and edited masks are never touched.
+- A second trained model tells day from night in every game, in about 5 seconds instead of 30. There are no hours to set any more: where the game gives its time, it is used only when there is no doubt.
+- Both models improve without a new plugin version: newer ones are downloaded by themselves.
+- Headlights from behind can light only the side the car comes from. Off by default.
+- In VR the lights can follow the whole picture, or show the VR theme as before: choose on the VR mode page. If you already used VR detection, nothing changes until you do.
+- VR detection is on for everyone and knows OpenXR, SteamVR and Meta headsets. You can also switch VR by hand, with a button on your wheel or the new VR key for Stream Deck, Stream Dock and Ulanzi.
+- Flight games, such as Microsoft Flight Simulator, DCS and X-Plane, work with nothing to set up: the lights follow the whole picture. The Car Mask page says why VR and flight games have no mask.
+- In Farming Simulator the lights follow the cockpit in the cab and the whole picture with the outside camera.
+- Support tickets take short videos and photos, also from your phone with the link in the ticket email.
+
+### Improved
+
+- Games keep more of their frame rate: the plugin takes its pictures of the screen in a way that costs less, and uses SimHub's screen capture only where that is not possible. An excluded light that followed the screen without an effect of its own now stays dark.
+- A locked mask counts for the FOV, seat and screens it was locked with, and comes back by itself when they are the same again.
+- A mask made with another car alongside is made once more when the way is clear.
+- Headlights from behind is easier to see when the lights are already strong, and follows Colour warmth.
+- Headlights from behind and Gap behind also work in Assetto Corsa EVO, with a recent SimHub version.
+- Options of something that is switched off are greyed out, on every page.
+- The first Global profile of Light response starts as a copy of the game you are in.
+- Diagnostics says in one line what the lights are doing and why, and tells more about the mask in use.
+- The Car Mask page opens on the car you are driving.
+- Masks are kept in Documents only, so saving the settings is faster. Yours are moved by themselves.
+- The Control Bridge and the Stream Deck, Stream Dock and Ulanzi packages are only installed with our signature, and their updates are not offered while a game is running.
+
+### Fixed
+
+- The lights stayed on the idle theme while a car without a mask stood still.
+- On triple screens, a small change of bezel correction put a car's mask out of use.
+- After a change of seat or FOV, day could be taken for night.
+- SimHub could close when you changed game while a SyncLight or Elgato light was slow to answer.
+- Hue Direct lights stopped for a moment when the bridge missed one answer.
+- Sliders of Headlights from behind and Elgato moved with the keyboard were not saved.
+- Files being sent to a support ticket could be lost when you changed game.
+- Factory reset left some profiles different from those of a new installation.
+
 ## 1.26.1 — 2026-12-27
 
 ### Improved
