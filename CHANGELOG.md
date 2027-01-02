@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.27.1 — 2027-01-02
+
+Two false virus alarms on VirusTotal. The plugin works exactly as in 1.27.0.
+
+### Fixed
+
+- The plugin file was taken for an old worm by one antivirus of 70, ClamAV (Win.Worm.Scano-9948816-0). ClamAV only looks for five e-mail addresses, and they are in the license text of ONNX Runtime, the Microsoft library the plugin uses. That text is now stored compressed, so the alarm is gone. We also reported it to ClamAV.
+- The 1.27.0 installer was flagged by Microsoft alone, with an automatic guess (Wacatac.B!ml). We sent it to Microsoft: their first analysis says "No malware detected", and VirusTotal now shows 0 of 70. The installer is the same file as in 1.27.0.
+
 ## 1.27.0 — 2027-01-02
 
 ### New
